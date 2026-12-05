@@ -1,9 +1,16 @@
 const express = require('express');
 const { pool } = require('./config/db_connect');
-
 const app = express();
-app.use(express.json());
 
+// Import of middlewares and routes
+const notfound  = require('./middlewares/not_found');
+const errorHandler = require('./middlewares/error_handlers');
+
+// In-built middlewares handlers
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Health check endpoint
 app.get('/api/health', async (req, res) => {
     const healthStatus = {
         status: 'UP',
@@ -23,4 +30,11 @@ app.get('/api/health', async (req, res) => {
         return res.status(503).json(healthStatus);
     }
 });
+
+// Applications routes
+
+// Middlewares handlers basically the not found route middleware handler and the central error handler
+app.use(notfound);
+app.use(errorHandler);
+
 module.exports = app;
