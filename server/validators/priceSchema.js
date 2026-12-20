@@ -1,5 +1,5 @@
 const Joi = require('joi');
-const { idRule } = require('./commonSchemas');
+const { idRule } = require('./common');
 
 const createPriceSchema = Joi.object({
     market_id: idRule.required(),
