@@ -8,6 +8,7 @@ const notfound  = require('./middlewares/not_found');
 const errorHandler = require('./middlewares/error_handlers');
 const townRoute = require('./routes/townRoute');
 const marketsRoute = require('./routes/marketRoute');
+const cropRoute = require('./routes/cropRoute');
 
 // In-built middlewares handlers
 app.use(cors({origin: process.env.CLIENT_URL}));
@@ -38,6 +39,7 @@ app.get('/api/health', async (req, res) => {
 // Applications routes
 app.use('/api/towns', townRoute);
 app.use('/api/markets', marketsRoute);
+app.use('/api/crops', cropRoute);
 
 // Middlewares handlers basically the not found route middleware handler and the central error handler
 app.use(notfound);
