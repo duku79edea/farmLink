@@ -2,13 +2,7 @@ exports.shorthands = undefined;
 exports.up = (pgm) => {
     // Users table
     pgm.createTable('users', {
-        id: {
-            type: 'integer',
-            primaryKey: true,
-            notNull: true,
-            generated: 'ALWAYS',
-            identity: true
-        },
+        id: 'id',
         name: {
             type: 'varchar(100)',
             notNull: true
@@ -41,13 +35,7 @@ exports.up = (pgm) => {
 
     // Towns table
     pgm.createTable('towns', {
-        id: {
-            type: 'integer',
-            primaryKey: true,
-            notNull: true,
-            generated: 'ALWAYS',
-            identity: true
-        },
+        id: 'id',
         name: {
             type: 'varchar(100)',
             notNull: true
@@ -64,13 +52,7 @@ exports.up = (pgm) => {
 
     // Markets table
     pgm.createTable('markets', {
-        id: {
-            type: 'integer',
-            primaryKey: true,
-            notNull: true,
-            generated: 'ALWAYS',
-            identity: true
-        },
+        id: 'id',
         town_id: {
             type: 'integer',
             notNull: true,
@@ -89,13 +71,7 @@ exports.up = (pgm) => {
 
     // Crops table
     pgm.createTable('crops', {
-        id: {
-            type: 'integer',
-            primaryKey: true,
-            notNull: true,
-            generated: 'ALWAYS',
-            identity: true
-        },
+        id: 'id',
         name: {
             type: 'varchar(100)',
             notNull: true,
@@ -109,13 +85,7 @@ exports.up = (pgm) => {
 
     // Price table
     pgm.createTable('prices', {
-        id: {
-            type: 'integer',
-            primaryKey: true,
-            notNull: true,
-            generated: 'ALWAYS',
-            identity: true
-        },
+        id: 'id',
         market_id: {
             type: 'integer',
             notNull: true,
@@ -154,13 +124,7 @@ exports.up = (pgm) => {
 
     // Advice table
     pgm.createTable('advice', {
-        id: {
-            type: 'integer',
-            primaryKey: true,
-            notNull: true,
-            generated: 'ALWAYS',
-            identity: true
-        },
+        id: 'id',
         crop_id: {
             type: 'integer',
             notNull: true,
