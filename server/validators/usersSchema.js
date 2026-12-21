@@ -17,7 +17,12 @@ const updateUserSchema = Joi.object({
     is_active: Joi.boolean()
 }).min(1)
 
+const setActiveSchema = Joi.object({
+    is_active: Joi.boolean().strict().required(),
+})
+
 module.exports = {
     createUserSchema,
-    updateUserSchema
+    updateUserSchema,
+    setActiveSchema
 }
