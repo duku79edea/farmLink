@@ -1,5 +1,5 @@
 exports.shorthands = undefined;
-exports.up = (pgm) => {
+const up = (pgm) => {
     // Users table
     pgm.createTable('users', {
         id: 'id',
@@ -163,11 +163,16 @@ exports.up = (pgm) => {
 
 };
 
-exports.down = (pgm) => {
+const down = (pgm) => {
     pgm.dropTable('advice');
     pgm.dropTable('prices');
     pgm.dropTable('crops');
     pgm.dropTable('markets');
     pgm.dropTable('towns');
     pgm.dropTable('users');
+};
+
+module.exports = {
+    up,
+    down
 };
