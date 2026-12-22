@@ -12,11 +12,9 @@ const { pool } = require('../config/db_connect');
         const hash = await bcrypt.hash(password, 10);
         const createAdmin = `
             INSERT INTO users (name, phone, password_hash, role)
-            VALUES ($1, $2, $3, 'admin')
-        ;`
-        await pool.query(
-            createAdmin, [name, phone, hash]
-        );
+            VALUES ($1, $2, $3, 'admin');
+        `;
+        await pool.query(createAdmin, [name, phone, hash]);
         console.log('Admin created');
     } catch (err) {
         console.error(err.message);
