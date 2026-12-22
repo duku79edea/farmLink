@@ -2,7 +2,7 @@ function errorHandler(err, req, res, next) {
     console.log("Application Error: ", err);
 
     if(res.headersSent){
-        return next(err)
+        return next(err);
     }
     if(err.type === 'entity.parse.failed'){
         return res.status(400).json({
