@@ -1,4 +1,4 @@
-const { pool } = require('../config/db_connect')
+const { pool } = require('../config/db_connect');
 
 const findByCrop = async(cropId) => {
     const findAdviceQuery = `
@@ -6,7 +6,7 @@ const findByCrop = async(cropId) => {
         FROM advice 
         WHERE crop_id = $1 
         ORDER BY updated_at DESC;
-    `
+    `;
     const { rows } = await pool.query(findAdviceQuery, [cropId]);
     return rows;
 }
@@ -15,7 +15,7 @@ const createAdvice = async({ crop_id, user_id, title, season, body }) => {
     const createAdviceQuery = `
         INSERT INTO advice (crop_id, user_id, title, season, body) 
         VALUES ($1, $2, $3, $4, $5) RETURNING *;
-    `
+    `;
     const { rows } = await pool.query(createAdviceQuery, [crop_id, user_id, title, season, body]);
     return rows[0];
 }
@@ -25,7 +25,7 @@ const updateAdvice = async(id, { crop_id, title, season, body }) => {
         UPDATE advice 
         SET crop_id = $1, title = $2, season = $3, body = $4, update_at = NOW() 
         WHERE id = $5 RETURNING *;
-    `
+    `;
     const { rows } =  await pool.query(updateAdviceQuery, [crop_id, title, season, body, id]);
     return rows[0] || null;
 }
@@ -34,8 +34,13 @@ const deleteAdvice = async(id) => {
     const deleteAdviceQuery = `
         DELETE FROM advice 
         WHERE id = $1;
-    `
+    `;
     const { rowCount } = await pool.query(deleteAdviceQuery, [id]);
     return rowCount > 0;
 }
-module.exports = { findByCrop, createAdvice, updateAdvice, deleteAdvice };
+module.exports = {
+    findByCrop,
+    createAdvice,
+    updateAdvice,
+    deleteAdvice
+};
