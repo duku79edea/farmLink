@@ -1,5 +1,5 @@
 const Joi =  require('joi')
-const { idRule } =  require('../middlewares/validation_handler')
+const { idRule } =  require('../validators/common')
 
 const createMarketSchema = Joi.object({
     town_id: idRule.required(),

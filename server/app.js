@@ -1,12 +1,22 @@
 const express = require('express');
 const { pool } = require('./config/db_connect');
+const cors = require('cors');
 const app = express();
 
 // Import of middlewares and routes
 const notfound  = require('./middlewares/not_found');
 const errorHandler = require('./middlewares/error_handlers');
+const townRoute = require('./routes/townRoute');
+const marketsRoute = require('./routes/marketRoute');
+const cropRoute = require('./routes/cropRoute');
+const adviceRoute = require('./routes/adviceRoute');
+const authRoute = require('./routes/authRoute');
+const userRoute = require('./routes/userRoute');
+const priceRoute = require('./routes/priceRoute');
+
 
 // In-built middlewares handlers
+app.use(cors({origin: process.env.CLIENT_URL}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -32,6 +42,13 @@ app.get('/api/health', async (req, res) => {
 });
 
 // Applications routes
+app.use('/api/towns', townRoute);
+app.use('/api/markets', marketsRoute);
+app.use('/api/crops', cropRoute);
+app.use('/api/advice', adviceRoute);
+app.use('/api/auth', authRoute)
+app.use('/api/users', userRoute)
+app.use('/api/prices', priceRoute);
 
 // Middlewares handlers basically the not found route middleware handler and the central error handler
 app.use(notfound);

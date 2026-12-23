@@ -1,5 +1,7 @@
 const { Pool } = require('pg');
-require('dotenv').config();
+if (process.env.NODE_ENV !== 'test') {
+    require('dotenv').config();
+}
 
 const pool = new Pool({
     user: process.env.DB_USER,
@@ -8,7 +10,8 @@ const pool = new Pool({
     database: process.env.DB_DATABASE,
     port: Number(process.env.DB_PORT) || 5432,
     connectionTimeoutMillis: 5000
-})
+});
+
 async function connectDB(){
     try{
         await pool.query("SELECT NOW ()");
@@ -18,6 +21,7 @@ async function connectDB(){
         throw error;
     }
 }
+
 pool.on('error',(err)=>{
     console.error("Error connecting to the database", err);
 })
