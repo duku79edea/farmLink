@@ -12,6 +12,8 @@ const cropRoute = require('./routes/cropRoute');
 const adviceRoute = require('./routes/adviceRoute');
 const authRoute = require('./routes/authRoute');
 const userRoute = require('./routes/userRoute');
+const priceRoute = require('./routes/priceRoute');
+
 
 // In-built middlewares handlers
 app.use(cors({origin: process.env.CLIENT_URL}));
@@ -46,6 +48,7 @@ app.use('/api/crops', cropRoute);
 app.use('/api/advice', adviceRoute);
 app.use('/api/auth', authRoute)
 app.use('/api/users', userRoute)
+app.use('/api/prices', priceRoute);
 
 // Middlewares handlers basically the not found route middleware handler and the central error handler
 app.use(notfound);

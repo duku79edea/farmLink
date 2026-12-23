@@ -32,7 +32,7 @@ const setUserActive = async (req, res, next) => {
         const { id } = req.validated.params;
         const { is_active } = req.validated.body;
 
-        if (req.user && id === req.user.id && is_active === false) {
+        if (req.user && Number(id) === Number(req.user.id) && is_active === false) {
             return res.status(400).json({
                 error: 'You cannot disable your own account'
             });

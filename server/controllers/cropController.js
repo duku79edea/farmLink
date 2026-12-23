@@ -16,7 +16,7 @@ const getOneCrop = async (req, res, next) => {
     try{
         const id = parseId(req.params.id);
         if(!id){
-            return res.status(404).json({
+            return res.status(400).json({
                 message: 'Invalid crop id'
             });
         }
@@ -37,12 +37,7 @@ const getOneCrop = async (req, res, next) => {
 const createCrop = async (req, res, next) => {
     try{
         const crop = await cropModel.createCrop(req.validated.body);
-        if(!crop){
-            return res.status(404).json({
-                message: 'Crop not found'
-            });
-        }
-        res.json({
+        res.status(201).json({
             message: 'Crop created successfully',
             data: crop
         });
@@ -55,7 +50,7 @@ const updateCrop = async (req, res, next) => {
     try{
         const id = parseId(req.params.id);
         if(!id){
-            return res.status(404).json({
+            return res.status(400).json({
                 message: 'Invalid crop id'
             });
         }

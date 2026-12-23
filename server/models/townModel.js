@@ -21,13 +21,21 @@ const createTown = async ({ name, state }) => {
 
 const updateTown = async (id, { name, state }) => {
     const updateQuery = `
-        UPDATE towns 
-        SET name = $1, state = $2 
+        UPDATE towns
+        SET
+            name = COALESCE($1, name),
+            state = COALESCE($2, state)
         WHERE id = $3 RETURNING id, name, state;
     `;
-    const { rows } = await pool.query(updateQuery, [ name, state, id ]);
+
+    const { rows } = await pool.query(updateQuery, [
+        name ?? null,
+        state ?? null,
+        id
+    ]);
+
     return rows[0] || null;
-}
+};
 module.exports = {
     findAll,
     createTown,

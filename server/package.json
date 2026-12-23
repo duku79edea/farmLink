@@ -9,9 +9,16 @@
   "scripts": {
     "dev": "nodemon server.js",
     "start": "node server.js",
+    "test": "jest --runInBand",
+    "test:watch": "jest --watch",
     "migrate:create": "node-pg-migrate create",
     "migrate:up": "node-pg-migrate up",
-    "migrate:down": "node-pg-migrate down"
+    "migrate:down": "node-pg-migrate down",
+    "migrate:test": "node migrate-test.js"
+  },
+  "jest": {
+    "setupFiles": ["<rootDir>/tests/setupEnv.js"],
+    "testEnvironment": "node"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -27,6 +34,8 @@
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
-    "nodemon": "^3.1.14"
+    "jest": "^30.5.2",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.3.2"
   }
 }

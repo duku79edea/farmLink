@@ -20,15 +20,23 @@ const createMarket = async ({ town_id, name }) => {
     return rows[0];
 }
 
-const updateMarket = async (id , { town_id, name }) => {
+const updateMarket = async (id, { town_id, name }) => {
     const updateQuery = `
-        UPDATE markets 
-        SET town_id = $1, name = $2 
-        WHERE id = $3 RETURNING id, town_id, name AS town;
+        UPDATE markets
+        SET
+            town_id = COALESCE($1, town_id),
+            name = COALESCE($2, name)
+        WHERE id = $3 RETURNING id, town_id, name;
     `;
-    const { rows } = await pool.query(updateQuery, [ town_id, name, id]);
+
+    const { rows } = await pool.query(updateQuery, [
+        town_id ?? null,
+        name ?? null,
+        id
+    ]);
+
     return rows[0] || null;
-}
+};
 
 module.exports = {
     findAll,

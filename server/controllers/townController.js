@@ -28,7 +28,7 @@ const updateTown = async (req, res, next) => {
     try{
         const id = parseId(req.params.id);
         if(!id){
-            return res.status(404).json({
+            return res.status(400).json({
                 message: 'Invalid town id'
             });
         }
@@ -38,7 +38,7 @@ const updateTown = async (req, res, next) => {
                 message: 'Town not found'
             });
         }
-        res.status(201).json({
+        res.status(200).json({
             message: 'Town is updated successfully!',
             data: town
         });

@@ -42,7 +42,9 @@ const createUser = async ({ name, phone, password_hash, role }) => {
 
 const setActive = async (id, is_active) => {
     const setActive = `
-        UPDATE users SET is_active = $1 
+        UPDATE users 
+        SET 
+            is_active = $1 
         WHERE id = $2
         RETURNING id, name, phone, role, is_active;
     `;

@@ -20,15 +20,28 @@ const createAdvice = async({ crop_id, user_id, title, season, body }) => {
     return rows[0];
 }
 
-const updateAdvice = async(id, { crop_id, title, season, body }) => {
+const updateAdvice = async (id, { crop_id, title, season, body }) => {
     const updateAdviceQuery = `
-        UPDATE advice 
-        SET crop_id = $1, title = $2, season = $3, body = $4, update_at = NOW() 
+        UPDATE advice
+        SET
+            crop_id = COALESCE($1, crop_id),
+            title = COALESCE($2, title),
+            season = COALESCE($3, season),
+            body = COALESCE($4, body),
+            updated_at = NOW()
         WHERE id = $5 RETURNING *;
     `;
-    const { rows } =  await pool.query(updateAdviceQuery, [crop_id, title, season, body, id]);
+
+    const { rows } = await pool.query(updateAdviceQuery, [
+        crop_id ?? null,
+        title ?? null,
+        season ?? null,
+        body ?? null,
+        id
+    ]);
+
     return rows[0] || null;
-}
+};
 
 const deleteAdvice = async(id) => {
     const deleteAdviceQuery = `

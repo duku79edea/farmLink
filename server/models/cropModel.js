@@ -30,13 +30,21 @@ const createCrop = async ({ name, unit }) => {
 
 const updateCrop = async (id, { name, unit }) => {
     const updateCropQuery = `
-        UPDATE crops 
-        SET name = $1, unit =$2 
+        UPDATE crops
+        SET 
+            name = COALESCE($1, name),
+            unit = COALESCE($2, unit)
         WHERE id = $3 RETURNING id, name, unit;
     `;
-    const { rows } = await pool.query(updateCropQuery, [ name, unit, id ]);
+
+    const { rows } = await pool.query(updateCropQuery, [
+        name ?? null,
+        unit ?? null,
+        id
+    ]);
+
     return rows[0] || null;
-}
+};
 
 module.exports = {
     findAll,

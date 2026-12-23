@@ -3,33 +3,29 @@ const cropModel = require('../models/cropModel');
 const { parseId } = require('../utils/parseId');
 
 const listByCrop = async (req, res, next) => {
-    try{
+    try {
         const cropId = parseId(req.params.id);
-        if(!cropId){
+        if (!cropId) {
             return res.status(400).json({
                 message: 'Invalid Crop Id'
             });
         }
         const crop = await cropModel.findById(cropId);
-        if(!crop){
-            return res.status(400).json({
+        if (!crop) {
+            return res.status(404).json({
                 message: 'Crop not found'
             });
         }
         const advice = await adviceModel.findByCrop(cropId);
-        if(!advice){
-            return res.status(400).json({
-                message: 'Crop advice not found'
-            });
-        }
-        res.status(200).json({
-            message: 'Crop advice found successfully',
+        return res.status(200).json({
+            message: advice.length ? 'Crop advice found successfully' : 'No advice found for this crop',
             data: advice
         });
-    }catch(err){
+
+    } catch (err) {
         next(err);
     }
-}
+};
 
 const createAdvice = async (req, res, next) => {
     try{
@@ -56,7 +52,7 @@ const updateAdvice = async (req, res, next) => {
         }
         const advice = await adviceModel.updateAdvice(id, req.validated.body);
         if(!advice){
-            return res.status(400).json({
+            return res.status(404).json({
                 message: 'Crop advice not found'
             });
         }
@@ -79,7 +75,7 @@ const deleteAdvice = async (req, res, next) => {
         }
         const advice = await adviceModel.deleteAdvice(id);
         if(!advice){
-            return res.status(400).json({
+            return res.status(404).json({
                 message: 'Crop advice not found'
             });
         }
