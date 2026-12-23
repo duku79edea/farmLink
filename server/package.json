@@ -17,7 +17,9 @@
     "migrate:test": "node migrate-test.js"
   },
   "jest": {
-    "setupFiles": ["<rootDir>/tests/setupEnv.js"],
+    "setupFiles": [
+      "<rootDir>/tests/setupEnv.js"
+    ],
     "testEnvironment": "node"
   },
   "dependencies": {
@@ -28,7 +30,9 @@
     "joi": "^18.3.2",
     "jsonwebtoken": "^9.0.3",
     "node-pg-migrate": "^9.0.1",
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",

@@ -13,6 +13,8 @@ const adviceRoute = require('./routes/adviceRoute');
 const authRoute = require('./routes/authRoute');
 const userRoute = require('./routes/userRoute');
 const priceRoute = require('./routes/priceRoute');
+const swaggerUi = require('swagger-ui-express');
+const swaggerSpec = require('./docs/swagger');
 
 
 // In-built middlewares handlers
@@ -21,6 +23,18 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Health check endpoint
+/**
+ * @swagger
+ * /api/health:
+ *   get:
+ *     summary: Check API and database health
+ *     tags: [Health]
+ *     responses:
+ *       200:
+ *         description: API and database are running
+ *       503:
+ *         description: Database connection failed
+ */
 app.get('/api/health', async (req, res) => {
     const healthStatus = {
         status: 'UP',
@@ -49,6 +63,14 @@ app.use('/api/advice', adviceRoute);
 app.use('/api/auth', authRoute)
 app.use('/api/users', userRoute)
 app.use('/api/prices', priceRoute);
+
+//api documentation
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
+app.get('/api-docs.json', (req, res) => {
+    res.setHeader('Content-Type', 'application/json');
+    res.send(swaggerSpec);
+});
 
 // Middlewares handlers basically the not found route middleware handler and the central error handler
 app.use(notfound);
