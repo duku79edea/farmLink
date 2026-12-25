@@ -18,7 +18,23 @@ const swaggerSpec = require('./docs/swagger');
 
 
 // In-built middlewares handlers
-app.use(cors({origin: process.env.CLIENT_URL}));
+const allowedOrigins = [
+    'http://localhost:5173',
+    ...(process.env.CLIENT_URL || '')
+        .split(',')
+        .map(origin => origin.trim())
+        .filter(Boolean)
+];
+
+app.use(cors({
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+
+        return callback(new Error('Not allowed by CORS'));
+    }
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
