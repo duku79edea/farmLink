@@ -10,9 +10,12 @@ const poolConfig = {
 
 if (process.env.DATABASE_URL && process.env.NODE_ENV !== 'test') {
     poolConfig.connectionString = process.env.DATABASE_URL;
-    poolConfig.ssl = {
-        rejectUnauthorized: false
-    };
+    const isLocal = process.env.DATABASE_URL.includes('localhost') || process.env.DATABASE_URL.includes('127.0.0.1');
+    if (process.env.NODE_ENV === 'production' || !isLocal) {
+        poolConfig.ssl = {
+            rejectUnauthorized: false
+        };
+    }
 } else {
     poolConfig.user = process.env.DB_USER;
     poolConfig.host = process.env.DB_HOST;
