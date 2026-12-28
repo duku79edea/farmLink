@@ -7,6 +7,5 @@ const api = axios.create({
         'Content-Type': 'application/json',
     }
 })
-console.log('FarmLink API URL:', api.defaults.baseURL);
 
 export default api
